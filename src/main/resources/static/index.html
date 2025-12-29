@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blog CRUD (MyBatis)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <div class="brand__title">Blog CRUD</div>
+        <div class="brand__sub">Java 17 · Spring Boot · MyBatis</div>
+      </div>
+      <div class="header__actions">
+        <button class="btn btn--ghost" id="btnReload">새로고침</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <div class="card__header">
+        <h2 class="card__title">게시글 목록</h2>
+        <div class="card__meta">
+          <span id="totalCount">총 0건</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="controls__row">
+          <label class="label">페이지</label>
+          <input class="input input--sm" type="number" id="page" min="1" value="1" />
+          <label class="label">사이즈</label>
+          <select class="select select--sm" id="size">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+          </select>
+          <button class="btn btn--primary btn--sm" id="btnLoad">조회</button>
+        </div>
+      </div>
+
+      <div id="list" class="list"></div>
+
+      <div class="pager">
+        <button class="btn btn--ghost btn--sm" id="btnPrev">이전</button>
+        <span class="pager__text" id="pagerText">1</span>
+        <button class="btn btn--ghost btn--sm" id="btnNext">다음</button>
+      </div>
+    </section>
+
+    <section class="stack">
+      <section class="card" id="detailCard">
+        <div class="card__header">
+          <h2 class="card__title">상세</h2>
+          <div class="card__meta" id="detailMeta">선택된 게시글이 없습니다.</div>
+        </div>
+
+        <div class="detail">
+          <div class="detail__row"><span class="detail__label">제목</span><span class="detail__value" id="dTitle">-</span></div>
+          <div class="detail__row"><span class="detail__label">작성자</span><span class="detail__value" id="dAuthor">-</span></div>
+          <div class="detail__row"><span class="detail__label">조회수</span><span class="detail__value" id="dView">-</span></div>
+          <div class="detail__row"><span class="detail__label">생성</span><span class="detail__value" id="dCreated">-</span></div>
+          <div class="detail__row"><span class="detail__label">수정</span><span class="detail__value" id="dUpdated">-</span></div>
+
+          <div class="detail__content">
+            <div class="detail__label">내용</div>
+            <pre class="detail__pre" id="dContent">-</pre>
+          </div>
+        </div>
+
+        <div class="card__footer">
+          <button class="btn btn--ghost" id="btnViewNoInc" disabled>조회(조회수 X)</button>
+          <button class="btn btn--ghost" id="btnEdit" disabled>수정 모드</button>
+          <button class="btn btn--danger" id="btnDelete" disabled>삭제</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__header">
+          <h2 class="card__title" id="editorTitle">새 글 작성</h2>
+          <div class="card__meta" id="editorMeta">POST /api/posts</div>
+        </div>
+
+        <form id="form" class="form">
+          <input type="hidden" id="postId" value="" />
+
+          <label class="label">제목</label>
+          <input class="input" id="title" maxlength="200" placeholder="제목을 입력하세요" required />
+
+          <label class="label">작성자 (새 글 작성 시)</label>
+          <input class="input" id="author" maxlength="60" placeholder="작성자" />
+
+          <label class="label">내용</label>
+          <textarea class="textarea" id="content" rows="8" placeholder="내용을 입력하세요" required></textarea>
+
+          <div class="form__actions">
+            <button type="button" class="btn btn--ghost" id="btnReset">초기화</button>
+            <button type="submit" class="btn btn--primary" id="btnSubmit">등록</button>
+          </div>
+        </form>
+
+        <div class="hint">
+          <div class="hint__title">API 확인 팁</div>
+          <ul class="hint__list">
+            <li>브라우저 개발자도구(Network)에서 요청/응답을 확인할 수 있어요.</li>
+            <li>H2 콘솔: <code>http://localhost:8080/h2-console</code></li>
+            <li>기본 목록은 삭제되지 않은 게시글만 노출됩니다.</li>
+          </ul>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

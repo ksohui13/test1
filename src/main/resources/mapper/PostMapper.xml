@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.blog.mapper.PostMapper">
+
+    <resultMap id="PostMap" type="com.example.blog.domain.Post">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="author" column="author"/>
+        <result property="viewCount" column="view_count"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <!-- 등록 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO posts (title, content, author, view_count, is_deleted, created_at, updated_at)
+        VALUES (#{title}, #{content}, #{author}, 0, FALSE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    </insert>
+
+    <!-- 단건 조회(삭제 제외) -->
+    <select id="findById" resultMap="PostMap">
+        SELECT *
+        FROM posts
+        WHERE id = #{id}
+          AND is_deleted = FALSE
+    </select>
+
+    <!-- 목록 페이징(최신순) -->
+    <select id="findPage" resultMap="PostMap">
+        SELECT *
+        FROM posts
+        WHERE is_deleted = FALSE
+        ORDER BY id DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(1)
+        FROM posts
+        WHERE is_deleted = FALSE
+    </select>
+
+    <!-- 수정 -->
+    <update id="update">
+        UPDATE posts
+        SET title = #{title},
+            content = #{content},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+          AND is_deleted = FALSE
+    </update>
+
+    <!-- 소프트 삭제 -->
+    <update id="softDelete">
+        UPDATE posts
+        SET is_deleted = TRUE,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+          AND is_deleted = FALSE
+    </update>
+
+    <!-- 조회수 증가 -->
+    <update id="increaseViewCount">
+        UPDATE posts
+        SET view_count = view_count + 1
+        WHERE id = #{id}
+          AND is_deleted = FALSE
+    </update>
+
+</mapper>
